@@ -5,7 +5,7 @@ import FlashCard from './components/FlashCard.vue'
 import FlashCompare from './components/FlashCompare.vue'
 import RegisterSW from './components/RegisterSW.vue'
 import WhisCards from './components/WhisCards.vue'
-
+import ArticleGrid from './components/ArticleGrid.vue'
 
 import './styles/root.css'
 import './styles/custom.css'
@@ -25,6 +25,7 @@ export default {
         app.component('BuildTime', BuildTime),
             app.component('FlashCard', FlashCard),
             app.component('FlashCompare', FlashCompare),
-            app.component('WhisCards', WhisCards)
+            app.component('WhisCards', WhisCards),
+            app.component('ArticleGrid', ArticleGrid)
     },
 }
