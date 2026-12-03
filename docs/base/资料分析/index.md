@@ -21,6 +21,7 @@ title: 资料分析目录
   <li><a href="/kaogong-doc/base/资料分析/常见考察点和方法">常见考察点和方法</a></li>
   <li><a href="/kaogong-doc/base/资料分析/计算技巧">计算技巧</a></li>
   <li><a href="/kaogong-doc/base/资料分析/题型公式">题型公式</a></li>
+  <li><a href="/kaogong-doc/base/资料分析/资料分析读题方法">资料分析读题方法</a></li>
 </ul>
 
 </div>

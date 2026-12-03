@@ -10,7 +10,7 @@ hero:
   tagline: 在线笔记显示 Docs
   actions:
     - theme: brand
-      text: 笔记
+      text: 行测申论笔记
       link: /base/目录
 
     - theme: brand

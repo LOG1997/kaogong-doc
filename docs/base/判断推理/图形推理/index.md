@@ -1,29 +1,35 @@
-# 图形找规律
+# 图形推理
 
-技巧：点、线、面、角
+## 粉笔程永乐
 
-## 一笔画图形题
+<div style="margin: 1rem 0;">
+<a href="./平面规律思维导图梳理（一）7711989617010047911.pdf" target="_blank" style="display:inline-block;padding:6px 12px;border:1px solid #ccc;border-radius:4px;text-decoration:none;margin-bottom:8px;">🖥️ 新标签页打开（可浏览器PDF阅读器内全屏）</a>
+<object data="./平面规律思维导图梳理（一）7711989617010047911.pdf" type="application/pdf" allow="fullscreen" width="100%" height="600">
+  <p>你的环境无法预览PDF，<a href="./平面规律思维导图梳理（一）7711989617010047911.pdf">点击下载</a></p>
+</object>
+</div>
 
-1. 题目中会出现“日”，“田”，“五环奥迪”，“☆”的变形。“*田*”字是两笔画类型
-2. 图形线条多且杂乱
+<div style="margin: 1rem 0;">
+<a href="./平面规律思维导图梳理（一）7711989617010047911.pdf" target="_blank" style="display:inline-block;padding:6px 12px;border:1px solid #ccc;border-radius:4px;text-decoration:none;margin-bottom:8px;">🖥️ 新标签页打开（可浏览器PDF阅读器内全屏）</a>
+<object data="./平面规律思维导图梳理（二）7711989805991320613.pdf" type="application/pdf" allow="fullscreen" width="100%" height="600">
+  <p>你的环境无法预览PDF，<a href="./平面规律思维导图梳理（二）7711989805991320613.pdf">点击下载</a></p>
+</object>
+</div>
 
-### 捏球法判断一笔画
+## 超格刘一恒
 
-在图中从大到小圈出所有封闭图形（边不重合），然后看未圈出来的形状是否可以一笔画完，如果可以一笔画完，那这个图形就是一笔画。
+<div style="margin: 1rem 0;">
+<a href="./刘一哼图推四川.pdf" target="_blank" style="display:inline-block;padding:6px 12px;border:1px solid #ccc;border-radius:4px;text-decoration:none;margin-bottom:8px;">🖥️ 新标签页打开（可浏览器PDF阅读器内全屏）</a>
+<object data="./刘一哼图推四川.pdf" type="application/pdf" allow="fullscreen" width="100%" height="600">
+  <p>你的环境无法预览PDF，<a href="./刘一哼图推四川.pdf">点击下载</a></p>
+</object>
+</div>
 
-## 找角
+## 王东岳图推高频考点
 
-规律包括**数量**与**性质**。
-
-数量没有规律时考虑性质
-
-角的规律包括锐角、直角、钝角。
-
-出现**锯齿状**大概率会是找角，并且是找**锐角**的数量。
-
-出现**十字交叉**大概率是找**直角**的数量。
-
-## 点
-
-主要考察交点数量
-需要注意直线与直线、直线与曲线、曲线与曲线的交点数量
+<div style="margin: 1rem 0;">
+<a href="./王东岳图推高频考点.pdf" target="_blank" style="display:inline-block;padding:6px 12px;border:1px solid #ccc;border-radius:4px;text-decoration:none;margin-bottom:8px;">🖥️ 新标签页打开（可浏览器PDF阅读器内全屏）</a>
+<object data="./王东岳图推高频考点.pdf" type="application/pdf" allow="fullscreen" width="100%" height="600">
+  <p>你的环境无法预览PDF，<a href="./王东岳图推高频考点.pdf">点击下载</a></p>
+</object>
+</div>
