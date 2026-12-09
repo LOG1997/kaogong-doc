@@ -1,5 +1,5 @@
 import { defineConfig } from 'vitepress'
-import { generateBaseSidebar, generateWhisSidebar, allIndexLink } from './sidebar.mts'
+import { generateBaseSidebar, generateWhisSidebar, generatePisSidebar, allIndexLink } from './sidebar.mts'
 import { pagefindPlugin } from 'vitepress-plugin-pagefind'
 import markdownItExtensible from 'markdown-it-extensible'
 import { withMermaid } from 'vitepress-mermaid-plugin'
@@ -114,7 +114,8 @@ export default withPwa(withMermaid(defineConfig({
         // https://vitepress.dev/reference/default-theme-config
         nav: [
             { text: '首页', link: '/' },
-            { text: '理论知识', link: '/base' + allIndexLink, activeMatch: '/base/' },
+            { text: '行测申论', link: '/base' + allIndexLink, activeMatch: '/base/' },
+            { text: '公基综测', link: '/pis' + allIndexLink, activeMatch: '/pis/' },
             { text: '错难重薄', link: '/whis', activeMatch: '/whis/' },
             { component: 'BuildTime' },
         ],
@@ -136,6 +137,10 @@ export default withPwa(withMermaid(defineConfig({
             '/base': {
                 base: '/base',
                 items: generateBaseSidebar()
+            },
+            '/pis': {
+                base: '/pis',
+                items: generatePisSidebar()
             },
             '/whis': {
                 base: '/whis',

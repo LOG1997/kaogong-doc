@@ -14,6 +14,10 @@ hero:
       link: /base/目录
 
     - theme: brand
+      text: 事业编
+      link: /pis/目录
+
+    - theme: brand
       text: 题目整理
       link: /whis
 

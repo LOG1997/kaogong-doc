@@ -10,6 +10,8 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const contentRoot = path.resolve(__dirname, "../docs/base") // 指向 docs 目录
 const whisContentRoot = path.resolve(__dirname, "../docs/whis") // 错题本目录
 
+const pisContentRoot = path.resolve(__dirname, "../docs/pis") // 公基综测
+
 const IGNORE_DIRS = new Set<string>([
     '.vitepress',
     'public',
@@ -192,7 +194,7 @@ function writeAllDirIndexes(root: string, overwrite = false): void {
 /**
  * 写出“全部目录”页面
  */
-function writeIndexPage(items: SidebarItem[]): void {
+function writeIndexPage(rootDir: string, items: SidebarItem[]): void {
 
     const body = renderItems(items)
     const content = `---
@@ -235,14 +237,14 @@ ${body}
 }
 </style>`
 
-    fs.writeFileSync(path.join(contentRoot, INDEX_FILE), content, 'utf-8')
+    fs.writeFileSync(path.join(rootDir, INDEX_FILE), content, 'utf-8')
 }
 
 export function generateBaseSidebar(): SidebarItem[] {
 
     writeAllDirIndexes(contentRoot, true)
     const items = buildItems(contentRoot)
-    writeIndexPage(items)
+    writeIndexPage(contentRoot, items)
 
     // 在侧边栏顶部加一个入口
     return [
@@ -259,6 +261,22 @@ export function generateWhisSidebar(): SidebarItem[] {
     ]
 }
 
+export function generatePisSidebar(): SidebarItem[] {
+    writeAllDirIndexes(pisContentRoot, true)
+    const items = buildItems(pisContentRoot)
+    console.log('pis sidebar items:', items)
+    writeIndexPage(pisContentRoot, items)
+
+    // 在侧边栏顶部加一个入口
+    return [
+        { text: '📖 全部目录', link: INDEX_LINK },
+        ...items
+    ]
+    // const items = buildItems(pisContentRoot, [], pisContentRoot)
+    // return [
+    //     ...items
+    // ]
+}
 
 // 导出给 config 用，方便 nav 里引用
 export const allIndexLink = INDEX_LINK
