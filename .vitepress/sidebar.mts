@@ -264,7 +264,6 @@ export function generateWhisSidebar(): SidebarItem[] {
 export function generatePisSidebar(): SidebarItem[] {
     writeAllDirIndexes(pisContentRoot, true)
     const items = buildItems(pisContentRoot)
-    console.log('pis sidebar items:', items)
     writeIndexPage(pisContentRoot, items)
 
     // 在侧边栏顶部加一个入口
