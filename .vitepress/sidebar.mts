@@ -1,138 +1,146 @@
 // docs/.vitepress/sidebar.mts
-import fs from 'node:fs'
-import path from 'node:path'
-import { fileURLToPath } from 'node:url'
-import type { DefaultTheme } from 'vitepress'
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import type { DefaultTheme } from "vitepress";
 
-type SidebarItem = DefaultTheme.SidebarItem
+type SidebarItem = DefaultTheme.SidebarItem;
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url))
-const contentRoot = path.resolve(__dirname, "../docs/base") // 指向 docs 目录
-const whisContentRoot = path.resolve(__dirname, "../docs/whis") // 错题本目录
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const contentRoot = path.resolve(__dirname, "../docs/base"); // 指向 docs 目录
+const whisContentRoot = path.resolve(__dirname, "../docs/whis"); // 错题本目录
 
-const pisContentRoot = path.resolve(__dirname, "../docs/pis") // 公基综测
+const pisContentRoot = path.resolve(__dirname, "../docs/pis"); // 公基综测
 
 const IGNORE_DIRS = new Set<string>([
-    '.vitepress',
-    'public',
-    'node_modules',
-    'images'
-])
+  ".vitepress",
+  "public",
+  "node_modules",
+  "images",
+]);
 
 // 忽略的文件（README、LICENSE，以及我们自动生成的目录页本身）
-const IGNORE_FILES = new Set<string>(['README.md', 'LICENSE.md', '目录.md'])
+const IGNORE_FILES = new Set<string>(["README.md", "LICENSE.md", "目录.md"]);
 
 // 自动生成的“全部目录”页
-const INDEX_FILE = '目录.md'
-const INDEX_LINK = '/目录'
+const INDEX_FILE = "目录.md";
+const INDEX_LINK = "/目录";
 
 function getTitle(filePath: string, fallback: string): string {
-    try {
-        const content = fs.readFileSync(filePath, 'utf-8')
-        const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---/)
-        if (match) {
-            const titleMatch = match[1].match(/^title:\s*(.+)$/m)
-            if (titleMatch) {
-                return titleMatch[1].trim().replace(/^['"]|['"]$/g, '')
-            }
-        }
-    } catch { }
-    return fallback
+  try {
+    const content = fs.readFileSync(filePath, "utf-8");
+    const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+    if (match) {
+      const titleMatch = match[1].match(/^title:\s*(.+)$/m);
+      if (titleMatch) {
+        return titleMatch[1].trim().replace(/^['"]|['"]$/g, "");
+      }
+    }
+  } catch {}
+  return fallback;
 }
-function toUrl(fullPath: string, isIndex: boolean, contentRootPath: string): string {
-    // 相对 contentRoot 的路径，如 "常识/人体/人体健康.md"
-    let rel = path.relative(contentRootPath, fullPath).replace(/\\/g, '/')
+function toUrl(
+  fullPath: string,
+  isIndex: boolean,
+  contentRootPath: string,
+): string {
+  // 相对 contentRoot 的路径，如 "常识/人体/人体健康.md"
+  let rel = path.relative(contentRootPath, fullPath).replace(/\\/g, "/");
 
-    // 保险：万一 contentRoot 算错，把可能出现的 docs/ 前缀剥掉
-    rel = rel.replace(/^docs\//, '')
+  // 保险：万一 contentRoot 算错，把可能出现的 docs/ 前缀剥掉
+  rel = rel.replace(/^docs\//, "");
 
-    if (isIndex) {
-        const dir = path.dirname(rel)
-        return dir === '.' ? '/' : `/${dir}/`
-    }
-    return `/${rel.replace(/\.md$/, '')}`
+  if (isIndex) {
+    const dir = path.dirname(rel);
+    return dir === "." ? "/" : `/${dir}/`;
+  }
+  return `/${rel.replace(/\.md$/, "")}`;
 }
-function buildItems(dir: string, extraIgnore: string[] = [], root: string = contentRoot): SidebarItem[] {
-    const ignoreFiles = new Set([...IGNORE_FILES, ...extraIgnore])
-    const entries = fs.readdirSync(dir, { withFileTypes: true })
-    const dirs: fs.Dirent[] = []
-    const files: fs.Dirent[] = []
-    let indexFile: fs.Dirent | null = null
+function buildItems(
+  dir: string,
+  extraIgnore: string[] = [],
+  root: string = contentRoot,
+): SidebarItem[] {
+  const ignoreFiles = new Set([...IGNORE_FILES, ...extraIgnore]);
+  const entries = fs.readdirSync(dir, { withFileTypes: true });
+  const dirs: fs.Dirent[] = [];
+  const files: fs.Dirent[] = [];
+  let indexFile: fs.Dirent | null = null;
 
-    for (const entry of entries) {
-        if (entry.name.startsWith('.')) continue
+  for (const entry of entries) {
+    if (entry.name.startsWith(".")) continue;
 
-        if (entry.isDirectory()) {
-            if (IGNORE_DIRS.has(entry.name)) continue
-            dirs.push(entry)
-        } else if (entry.isFile() && entry.name.endsWith('.md')) {
-            if (ignoreFiles.has(entry.name)) continue
-            if (entry.name === 'index.md') {
-                indexFile = entry
-            } else {
-                files.push(entry)
-            }
-        }
+    if (entry.isDirectory()) {
+      if (IGNORE_DIRS.has(entry.name)) continue;
+      dirs.push(entry);
+    } else if (entry.isFile() && entry.name.endsWith(".md")) {
+      if (ignoreFiles.has(entry.name)) continue;
+      if (entry.name === "index.md") {
+        indexFile = entry;
+      } else {
+        files.push(entry);
+      }
     }
+  }
 
-    dirs.sort((a, b) => a.name.localeCompare(b.name, 'zh'))
-    files.sort((a, b) => a.name.localeCompare(b.name, 'zh'))
+  dirs.sort((a, b) => a.name.localeCompare(b.name, "zh"));
+  files.sort((a, b) => a.name.localeCompare(b.name, "zh"));
 
-    const items: SidebarItem[] = []
+  const items: SidebarItem[] = [];
 
-    // 1. index.md 最先
-    if (indexFile) {
-        const fullPath = path.join(dir, indexFile.name)
-        const link = toUrl(fullPath, true, root)
-        const text = getTitle(fullPath, '概述')
-        items.push({ text, link })
+  // 1. index.md 最先
+  if (indexFile) {
+    const fullPath = path.join(dir, indexFile.name);
+    const link = toUrl(fullPath, true, root);
+    const text = getTitle(fullPath, "概述");
+    items.push({ text, link });
+  }
+
+  // 2. 子目录
+  for (const d of dirs) {
+    const children = buildItems(path.join(dir, d.name), [], root);
+    if (children.length > 0) {
+      items.push({ text: d.name, collapsed: true, items: children });
     }
+  }
 
-    // 2. 子目录
-    for (const d of dirs) {
-        const children = buildItems(path.join(dir, d.name), [], root)
-        if (children.length > 0) {
-            items.push({ text: d.name, collapsed: true, items: children })
-        }
-    }
+  // 3. 普通文件
+  for (const f of files) {
+    const fullPath = path.join(dir, f.name);
+    const link = toUrl(fullPath, false, root);
+    const fallbackText = f.name.replace(/\.md$/, "");
+    const text = getTitle(fullPath, fallbackText);
+    items.push({ text, link });
+  }
 
-    // 3. 普通文件
-    for (const f of files) {
-        const fullPath = path.join(dir, f.name)
-        const link = toUrl(fullPath, false, root)
-        const fallbackText = f.name.replace(/\.md$/, '')
-        const text = getTitle(fullPath, fallbackText)
-        items.push({ text, link })
-    }
-
-    return items
+  return items;
 }
 
 /**
  * 把 sidebar 树渲染成 markdown 列表
  */
 function renderItems(items: SidebarItem[], depth = 0): string {
-    const pad = '  '.repeat(depth)
-    let out = `${pad}<ul>\n`
+  const pad = "  ".repeat(depth);
+  let out = `${pad}<ul>\n`;
 
-    for (const item of items) {
-        if (item.link) {
-            const href = `/kaogong-doc/base${item.link}`.replace(/\/+/g, '/')
-            out += `${pad}  <li><a href="${href}">${item.text ?? item.link}</a></li>\n`
-        } else if (item.text && item.items && item.items.length > 0) {
-            out += `${pad}  <li class="toc-branch">\n`
-            out += `${pad}    <details>\n`
-            out += `${pad}      <summary><strong>${item.text}</strong></summary>\n`
-            out += renderItems(item.items, depth + 3)
-            out += `${pad}    </details>\n`
-            out += `${pad}  </li>\n`
-        } else if (item.text) {
-            out += `${pad}  <li><strong>${item.text}</strong></li>\n`
-        }
+  for (const item of items) {
+    if (item.link) {
+      const href = `/kaogong-doc/base${item.link}`.replace(/\/+/g, "/");
+      out += `${pad}  <li><a href="${href}">${item.text ?? item.link}</a></li>\n`;
+    } else if (item.text && item.items && item.items.length > 0) {
+      out += `${pad}  <li class="toc-branch">\n`;
+      out += `${pad}    <details>\n`;
+      out += `${pad}      <summary><strong>${item.text}</strong></summary>\n`;
+      out += renderItems(item.items, depth + 3);
+      out += `${pad}    </details>\n`;
+      out += `${pad}  </li>\n`;
+    } else if (item.text) {
+      out += `${pad}  <li><strong>${item.text}</strong></li>\n`;
     }
+  }
 
-    out += `${pad}</ul>\n`
-    return out
+  out += `${pad}</ul>\n`;
+  return out;
 }
 /**
  * 为单个目录生成 index.md（展示该目录下的层级结构）
@@ -140,16 +148,16 @@ function renderItems(items: SidebarItem[], depth = 0): string {
  * @param overwrite 是否覆盖已存在的 index.md
  */
 function writeDirIndex(dir: string, overwrite = false): void {
-    const indexPath = path.join(dir, 'index.md')
-    if (!overwrite && fs.existsSync(indexPath)) return
+  const indexPath = path.join(dir, "index.md");
+  if (!overwrite && fs.existsSync(indexPath)) return;
 
-    // 关键：排除 index.md 自身，避免它出现在自己的目录里
-    const items = buildItems(dir, ['index.md'])
-    if (items.length === 0) return
+  // 关键：排除 index.md 自身，避免它出现在自己的目录里
+  const items = buildItems(dir, ["index.md"]);
+  if (items.length === 0) return;
 
-    const dirName = path.basename(dir)
-    const body = renderItems(items)
-    const content = `---
+  const dirName = path.basename(dir);
+  const body = renderItems(items);
+  const content = `---
 title: ${dirName}目录
 ---
 
@@ -170,34 +178,32 @@ ${body}
   padding-left: 10px;
 }
 .auto-toc-page .toc-branch > details > summary { cursor: pointer; padding: 2px 0; }
-</style>`
-    fs.writeFileSync(indexPath, content, 'utf-8')
+</style>`;
+  fs.writeFileSync(indexPath, content, "utf-8");
 }
 
 /**
  * 只为 root 下的第一层子目录生成 index.md，不递归
  */
 function writeAllDirIndexes(root: string, overwrite = false): void {
-    const subs = fs.readdirSync(root, { withFileTypes: true })
-        .filter(e =>
-            e.isDirectory() &&
-            !e.name.startsWith('.') &&
-            !IGNORE_DIRS.has(e.name)
-        )
+  const subs = fs
+    .readdirSync(root, { withFileTypes: true })
+    .filter(
+      (e) =>
+        e.isDirectory() && !e.name.startsWith(".") && !IGNORE_DIRS.has(e.name),
+    );
 
-    for (const sub of subs) {
-        writeDirIndex(path.join(root, sub.name), overwrite)
-    }
+  for (const sub of subs) {
+    writeDirIndex(path.join(root, sub.name), overwrite);
+  }
 }
-
 
 /**
  * 写出“全部目录”页面
  */
 function writeIndexPage(rootDir: string, items: SidebarItem[]): void {
-
-    const body = renderItems(items)
-    const content = `---
+  const body = renderItems(items);
+  const content = `---
 title: 全部目录
 ---
 
@@ -235,47 +241,36 @@ ${body}
 .auto-toc-page .toc-branch > details > summary::-webkit-details-marker {
   display: none;
 }
-</style>`
+</style>`;
 
-    fs.writeFileSync(path.join(rootDir, INDEX_FILE), content, 'utf-8')
+  fs.writeFileSync(path.join(rootDir, INDEX_FILE), content, "utf-8");
 }
 
 export function generateBaseSidebar(): SidebarItem[] {
+  writeAllDirIndexes(contentRoot, true);
+  const items = buildItems(contentRoot);
+  writeIndexPage(contentRoot, items);
 
-    writeAllDirIndexes(contentRoot, true)
-    const items = buildItems(contentRoot)
-    writeIndexPage(contentRoot, items)
-
-    // 在侧边栏顶部加一个入口
-    return [
-        { text: '📖 全部目录', link: INDEX_LINK },
-        ...items
-    ]
+  // 在侧边栏顶部加一个入口
+  const list = [{ text: "📖 全部目录", link: INDEX_LINK }, ...items];
+  return list;
 }
 
 export function generateWhisSidebar(): SidebarItem[] {
-    // 第三个参数传 whisContentRoot，让 link 相对于 whis 根目录
-    const items = buildItems(whisContentRoot, [], whisContentRoot)
-    return [
-        ...items
-    ]
+  // 第三个参数传 whisContentRoot，让 link 相对于 whis 根目录
+  const items = buildItems(whisContentRoot, [], whisContentRoot);
+  return [...items];
 }
 
 export function generatePisSidebar(): SidebarItem[] {
-    writeAllDirIndexes(pisContentRoot, true)
-    const items = buildItems(pisContentRoot)
-    writeIndexPage(pisContentRoot, items)
+  writeAllDirIndexes(pisContentRoot, true);
+  const items = buildItems(pisContentRoot, [], pisContentRoot);
+  writeIndexPage(pisContentRoot, items);
 
-    // 在侧边栏顶部加一个入口
-    return [
-        { text: '📖 全部目录', link: INDEX_LINK },
-        ...items
-    ]
-    // const items = buildItems(pisContentRoot, [], pisContentRoot)
-    // return [
-    //     ...items
-    // ]
+  // 在侧边栏顶部加一个入口
+  const list = [{ text: "📖 全部目录", link: INDEX_LINK }, ...items];
+  return list;
 }
 
 // 导出给 config 用，方便 nav 里引用
-export const allIndexLink = INDEX_LINK
+export const allIndexLink = INDEX_LINK;
