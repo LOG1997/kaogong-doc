@@ -183,7 +183,7 @@ export default withPwa(
             items: generateBaseSidebar(),
           },
           "/pis": {
-            base: "/pis/",
+            base: "/pis",
             items: generatePisSidebar(),
           },
           "/whis": {
