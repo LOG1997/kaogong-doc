@@ -1,6 +1,7 @@
 <template>
     <div class="mm-wrap" ref="wrapRef">
-        <markmap-view ref="mmRef" :src="src" :theme="theme" :layout="layout" toolbar color-scheme="auto"></markmap-view>
+        <markmap-view ref="mmRef" :content="content" :theme="theme" :layout="layout" toolbar
+            color-scheme="auto"></markmap-view>
         <button class="mm-btn" @click="toggleFull">
             <svg v-if="isFull" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                 stroke-width="2">
@@ -16,10 +17,10 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, watch } from 'vue'
 
 const props = defineProps<{
-    src: string
+    content: string
     theme?: string
     layout?: string
 }>()
@@ -57,7 +58,13 @@ function centerMindmap() {
     // 如果 fit 不居中，可以改用下面这行，直接重置视图居中
     // mm.setView({ x: 0, y: 0, k: 1 })
 }
-
+// 内容变更时刷新脑图
+watch(() => props.content, () => {
+    const mm = (mmRef.value as any)?.markmap
+    if (mm) {
+        mm.renderData(props.content)
+    }
+})
 async function toggleFull() {
     const el = wrapRef.value
     if (!el) return
