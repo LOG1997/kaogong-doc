@@ -17,7 +17,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import { ref, watch, onMounted, onUnmounted } from 'vue'
 
 const props = defineProps<{
     content: string
@@ -53,18 +53,16 @@ function restoreStyle(el: HTMLDivElement) {
 function centerMindmap() {
     const mm = (mmRef.value as any)?.markmap
     if (!mm) return
-    // fit 自带居中适配
     mm.fit()
-    // 如果 fit 不居中，可以改用下面这行，直接重置视图居中
-    // mm.setView({ x: 0, y: 0, k: 1 })
 }
-// 内容变更时刷新脑图
+
 watch(() => props.content, () => {
     const mm = (mmRef.value as any)?.markmap
     if (mm) {
         mm.renderData(props.content)
     }
 })
+
 async function toggleFull() {
     const el = wrapRef.value
     if (!el) return
@@ -82,7 +80,6 @@ async function toggleFull() {
         requestAnimationFrame(() => {
             setTimeout(() => {
                 setFullStyle(el)
-                // 等容器尺寸稳定再居中
                 setTimeout(centerMindmap, 60)
             }, 30)
         })
@@ -96,6 +93,20 @@ async function toggleFull() {
     }
     isFull.value = !isFull.value
 }
+
+// ESC 退出
+function onKeyDown(e: KeyboardEvent) {
+    if (e.key === 'Escape' && isFull.value) {
+        toggleFull()
+    }
+}
+
+onMounted(() => {
+    window.addEventListener('keydown', onKeyDown)
+})
+onUnmounted(() => {
+    window.removeEventListener('keydown', onKeyDown)
+})
 </script>
 
 <style scoped>

@@ -8,7 +8,7 @@ title: 综测科目目录
 
 <div class="auto-toc-page">
 <ul>
-  <li><a href="/kaogong-doc/base/../pis/综测科目/论证评价">论证评价</a></li>
+  <li><a href="/kaogong-doc/pis/../pis/综测科目/论证评价">论证评价</a></li>
 </ul>
 
 </div>

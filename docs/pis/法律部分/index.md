@@ -12,7 +12,7 @@ title: 法律部分目录
     <details>
       <summary><strong>民法</strong></summary>
       <ul>
-        <li><a href="/kaogong-doc/base/../pis/法律部分/民法/总则">总则</a></li>
+        <li><a href="/kaogong-doc/pis/../pis/法律部分/民法/总则">总则</a></li>
       </ul>
     </details>
   </li>
@@ -20,9 +20,9 @@ title: 法律部分目录
     <details>
       <summary><strong>宪法</strong></summary>
       <ul>
-        <li><a href="/kaogong-doc/base/../pis/法律部分/宪法/其他（立法制度、责任制、宪法宣誓）">其他（立法制度、责任制、宪法宣誓）</a></li>
-        <li><a href="/kaogong-doc/base/../pis/法律部分/宪法/宪法">宪法</a></li>
-        <li><a href="/kaogong-doc/base/../pis/法律部分/宪法/知识点夯实">知识点夯实</a></li>
+        <li><a href="/kaogong-doc/pis/../pis/法律部分/宪法/其他（立法制度、责任制、宪法宣誓）">其他（立法制度、责任制、宪法宣誓）</a></li>
+        <li><a href="/kaogong-doc/pis/../pis/法律部分/宪法/宪法">宪法</a></li>
+        <li><a href="/kaogong-doc/pis/../pis/法律部分/宪法/知识点夯实">知识点夯实</a></li>
       </ul>
     </details>
   </li>
@@ -30,7 +30,7 @@ title: 法律部分目录
     <details>
       <summary><strong>行政法</strong></summary>
       <ul>
-        <li><a href="/kaogong-doc/base/../pis/法律部分/行政法/行政法">行政法</a></li>
+        <li><a href="/kaogong-doc/pis/../pis/法律部分/行政法/行政法">行政法</a></li>
       </ul>
     </details>
   </li>
