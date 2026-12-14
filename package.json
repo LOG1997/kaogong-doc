@@ -34,9 +34,9 @@
         "vitepress-theme-teek": "^1.6.3"
     },
     "dependencies": {
+        "@markmap/element": "^1.1.2",
         "markdown-it-extensible": "^1.4.0",
         "vitepress-plugin-back2top": "^0.1.6",
-        "vitepress-plugin-legend": "^2.0.0",
         "vue": "^3.5.44"
     }
 }

@@ -7,13 +7,13 @@ import FlashCompare from './components/FlashCompare.vue'
 import RegisterSW from './components/RegisterSW.vue'
 import WhisCards from './components/WhisCards.vue'
 import ArticleGrid from './components/ArticleGrid.vue'
+import MarkmapFull from './components/MarkmapFull.vue'
 
 import './styles/root.css'
 import './styles/custom.css'
 
-import { initComponent } from 'vitepress-plugin-legend/component';
-// 导入 CSS
-import 'vitepress-plugin-legend/dist/index.css';
+
+import '@markmap/element' // 注册 <markmap-view> 自定义元素
 
 import { h } from 'vue'
 
@@ -25,12 +25,12 @@ export default {
         })
     },
     enhanceApp({ app }: { app: any }) {
-        initComponent(app);
         // 全局注册自定义组件
         app.component('BuildTime', BuildTime),
             app.component('FlashCard', FlashCard),
             app.component('FlashCompare', FlashCompare),
             app.component('WhisCards', WhisCards),
             app.component('ArticleGrid', ArticleGrid)
+        app.component('MarkmapFull', MarkmapFull)
     },
 } satisfies Theme;
