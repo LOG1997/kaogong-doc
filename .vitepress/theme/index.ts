@@ -8,6 +8,7 @@ import RegisterSW from './components/RegisterSW.vue'
 import WhisCards from './components/WhisCards.vue'
 import ArticleGrid from './components/ArticleGrid.vue'
 import MarkmapFull from './components/MarkmapFull.vue'
+import FeatureGroup from './components/FeatureGroup.vue'
 
 import './styles/root.css'
 import './styles/custom.css'
@@ -30,7 +31,8 @@ export default {
             app.component('FlashCard', FlashCard),
             app.component('FlashCompare', FlashCompare),
             app.component('WhisCards', WhisCards),
-            app.component('ArticleGrid', ArticleGrid)
-        app.component('MarkmapFull', MarkmapFull)
+            app.component('ArticleGrid', ArticleGrid),
+            app.component('MarkmapFull', MarkmapFull),
+            app.component('FeatureGroup', FeatureGroup)
     },
 } satisfies Theme;
