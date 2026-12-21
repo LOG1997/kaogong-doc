@@ -8,7 +8,7 @@ title: 经济管理目录
 
 <div class="auto-toc-page">
 <ul>
-  <li><a href="/kaogong-doc/pis/../pis/经济管理/经济管理">经济管理</a></li>
+  <li><a href="/kaogong-doc/pis/../pis/经济管理/社会主义市场经济">社会主义市场经济</a></li>
   <li><a href="/kaogong-doc/pis/../pis/经济管理/政治经济学">政治经济学</a></li>
 </ul>
 
