@@ -129,7 +129,7 @@ onUnmounted(() => {
     position: absolute;
     top: 8px;
     right: 8px;
-    z-index: 100;
+    z-index: 10;
     width: 28px;
     height: 28px;
     display: grid;

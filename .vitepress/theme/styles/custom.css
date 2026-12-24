@@ -98,3 +98,23 @@
 .dark .hash-highlight {
     background-color: rgba(255, 200, 0, 0.22);
 }
+
+/* 隐藏侧边栏 */
+
+/* .vitepress/theme/styles/custom.css */
+#app.vp-hide-sidebar {
+
+    /* 隐藏左侧侧边栏 */
+    .VPSidebar {
+        display: none !important;
+    }
+
+    /* 调整内容区布局，消除侧边栏留下的空白 */
+    .VPContent {
+        padding-left: 0 !important;
+    }
+
+    /* 如果右侧目录（aside）也想一并隐藏，取消下面注释 */
+    /* .VPDocAside { display: none !important; } */
+    /* .VPDoc .content { max-width: none !important; } */
+}

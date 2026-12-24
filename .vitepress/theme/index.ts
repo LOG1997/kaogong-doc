@@ -83,17 +83,31 @@ export default {
                 const url = (link as HTMLElement).dataset.modalUrl
                 if (!url) return
                 const fullUrl = new URL(url, window.location.href).href
-                open(fullUrl, link.textContent?.trim() || '')
+                // open(fullUrl, link.textContent?.trim() || '')
+                const urlObj = new URL(fullUrl)
+                urlObj.searchParams.set('embed', 'true')   // 或者用 'hideSidebar'
+                open(urlObj.href, link.textContent?.trim() || '')
             },
             true
         )
 
+        const syncEmbedClass = () => {
+            const params = new URLSearchParams(window.location.search)
+            // 约定参数：?embed=true 或 ?hideSidebar=true 均可触发
+            const shouldHide =
+                params.get('embed') === 'true' || params.get('hideSidebar') === 'true'
+
+            document.querySelector('#app')?.classList.toggle('vp-hide-sidebar', shouldHide)
+        }
+
+        // 首次加载时执行
+        syncEmbedClass()
         // ③ 高亮 hash 目标 —— 新增
         const runHighlight = () =>
             requestAnimationFrame(() => requestAnimationFrame(() => highlightHashTarget()))
 
         // VitePress 路由变化时（站内跳转、切换页面、hash 变化）
-        router.onAfterRouteChanged = () => runHighlight()
+        router.onAfterRouteChanged = () => { runHighlight(); syncEmbedClass() }
 
         // 原生 hashchange 兜底（某些锚点点击可能只改 hash 不走 router）
         window.addEventListener('hashchange', () => runHighlight())
