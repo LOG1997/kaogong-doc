@@ -11,6 +11,7 @@ import { withMermaid } from "vitepress-mermaid-plugin";
 import { withPwa } from "@vite-pwa/vitepress";
 import { back2topPlugin } from "vitepress-plugin-back2top";
 import { rizoLight, rizoDark } from "./theme/rizo-theme/rizo.ts";
+import mdPluginMarkmapOnly from "./plugin/markdown-it-markmap-filter.ts";
 // import mermaidPlugin from '@vitepress-plugin/mermaid'
 // https://vitepress.dev/reference/site-config
 export default withPwa(
@@ -145,6 +146,7 @@ export default withPwa(
               },
             ],
           });
+          md.use(mdPluginMarkmapOnly);
         },
       },
       themeConfig: {
