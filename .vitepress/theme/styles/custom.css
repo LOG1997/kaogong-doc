@@ -36,6 +36,9 @@
 }
 
 
+html {
+    scroll-padding-top: 8px;
+}
 
 
 
@@ -93,10 +96,43 @@
     padding: 0 6px;
     margin: 0 -6px;
     transition: background-color 0.4s ease;
+
+    /* 👇 新增：闪烁 10 次 × 0.5s = 5s，结束后高亮背景保留 */
+    animation: hash-blink 0.5s ease-in-out 10;
+}
+
+/* 闪烁用 box-shadow 做脉冲，不改变背景色，动画结束后自然回到常驻高亮 */
+@keyframes hash-blink {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(255, 200, 0, 0);
+    }
+
+    50% {
+        box-shadow: 0 0 0 5px rgba(255, 200, 0, 0.55);
+    }
+}
+
+/* 暗色模式降低亮度，避免刺眼 */
+.dark .hash-highlight {
+    background-color: rgba(255, 200, 0, 0.22);
 }
 
 .dark .hash-highlight {
-    background-color: rgba(255, 200, 0, 0.22);
+    animation-name: hash-blink-dark;
+}
+
+@keyframes hash-blink-dark {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(255, 200, 0, 0);
+    }
+
+    50% {
+        box-shadow: 0 0 0 5px rgba(255, 200, 0, 0.35);
+    }
 }
 
 /* 隐藏侧边栏 */
