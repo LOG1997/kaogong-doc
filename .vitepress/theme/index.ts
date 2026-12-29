@@ -10,6 +10,7 @@ import ArticleGrid from "./components/ArticleGrid.vue";
 import MarkmapFull from "./components/MarkmapFull.vue";
 import FeatureGroup from "./components/FeatureGroup.vue";
 import InnerModal from "./components/InnerModal.vue";
+import FillBlankModal from "./components/FillBlankModal.vue";
 
 import "./styles/root.css";
 import "./styles/custom.css";
@@ -39,7 +40,10 @@ export default {
             app.component("WhisCards", WhisCards),
             app.component("ArticleGrid", ArticleGrid),
             app.component("MarkmapFull", MarkmapFull),
-            app.component("FeatureGroup", FeatureGroup));
+            app.component("FeatureGroup", FeatureGroup),
+            app.component("FillBlankModal", FillBlankModal)
+
+        );
 
         if (typeof window === 'undefined' || modalMounted) return
 
