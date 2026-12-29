@@ -154,3 +154,26 @@ html {
     /* .VPDocAside { display: none !important; } */
     /* .VPDoc .content { max-width: none !important; } */
 }
+
+/* details */
+
+.mark-check-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: 0.5rem;
+    cursor: pointer;
+    user-select: none;
+    font-size: 0.9em;
+}
+
+.mark-check {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    accent-color: var(--vp-c-brand);
+}
+
+.mark-text {
+    color: #22a852;
+}
