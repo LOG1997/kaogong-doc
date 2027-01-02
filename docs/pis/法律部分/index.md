@@ -14,10 +14,10 @@ title: 法律部分目录
       <ul>
         <li class="toc-branch">
           <details>
-            <summary><strong>合同通则</strong></summary>
+            <summary><strong>合同</strong></summary>
             <ul>
-              <li><a href="/kaogong-doc/pis/../pis/法律部分/民法/合同通则/合同通则">合同通则</a></li>
-              <li><a href="/kaogong-doc/pis/../pis/法律部分/民法/合同通则/合同相关知识夯实">合同相关知识夯实</a></li>
+              <li><a href="/kaogong-doc/pis/../pis/法律部分/民法/合同/合同通则">合同通则</a></li>
+              <li><a href="/kaogong-doc/pis/../pis/法律部分/民法/合同/合同相关知识夯实">合同相关知识夯实</a></li>
             </ul>
           </details>
         </li>
